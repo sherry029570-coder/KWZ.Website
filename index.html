@@ -265,9 +265,21 @@
   .opgrid figcaption{padding:12px 14px 14px;font-size:12.3px;color:#7b8b9f;line-height:1.5}
   @media(max-width:1024px){.opgrid{grid-template-columns:1fr 1fr}}
   @media(max-width:620px){.opgrid{grid-template-columns:1fr}.opgrid img{height:190px}}
+  .capgrid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .capcard{background:#fff;border:1px solid #e8eef7;border-radius:16px;overflow:hidden;box-shadow:0 20px 40px -34px rgba(11,44,77,.45)}
+  .caphead{padding:20px 22px 16px;border-bottom:1px solid #eef3f9}
+  .capno{display:block;font-size:11px;letter-spacing:.14em;color:var(--brand);font-weight:600;margin-bottom:8px}
+  .caphead h3{font-size:17.5px;margin:0 0 8px;color:#0b2c4d;letter-spacing:-.01em}
+  .caphead p{margin:0;font-size:13px;line-height:1.62;color:#61728a}
+  .capimgs{display:grid;grid-template-columns:1fr 1fr;gap:3px;background:#eef3f9}
+  .capimgs figure{margin:0;background:#fff;overflow:hidden}
+  .capimgs img{display:block;width:100%;height:152px;object-fit:cover;transition:transform .5s ease}
+  .capcard:hover .capimgs img{transform:scale(1.03)}
+  @media(max-width:1024px){.capgrid{grid-template-columns:1fr}}
+  @media(max-width:620px){.capimgs img{height:130px}}
 </style>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Organization","name":"Shenzhen Kaiwoze Technology Co., Ltd.","alternateName":"KAIWOZE 凯沃泽科技","description":"Electronic components sourcing, shortage and EOL sourcing, and BOM-based procurement support based in Shenzhen, China.","address":{"@type":"PostalAddress","addressLocality":"Shenzhen","addressRegion":"Guangdong","addressCountry":"CN"},"email":"sherry029570@gmail.com","telephone":"+86 136 7040 1958"}
+{"@context":"https://schema.org","@type":"Organization","name":"Shenzhen Kaiwoze Technology Co., Ltd.","alternateName":"KAIWOZE 凯沃泽科技","description":"Electronic components sourcing, shortage and EOL sourcing, and BOM-based procurement support based in Shenzhen, China.","address":{"@type":"PostalAddress","addressLocality":"Shenzhen","addressRegion":"Guangdong","addressCountry":"CN"},"email":"postmaster@kaiwoze.com","telephone":"+86 132 6552 5312"}
 </script>
 </head>
 <body>
@@ -544,90 +556,66 @@
   </div>
 </section>
 
-<section class="sec" id="operations">
+<section class="sec" id="capability">
   <div class="wrap">
     <div class="ophead">
-      <div class="tag"><span class="e">07 / Operations</span><span class="c">07 / 作业现场</span></div>
-      <h2 class="big" style="margin-bottom:12px"><span class="e">Inside our operation</span><span class="c">我们的作业现场</span></h2>
-      <p class="sub"><span class="e">Photographed in our Shenzhen operation: stock cartons, reels, trays, strips and consolidated packing. The images illustrate the process and do not represent a specific order, quantity or stock commitment.</span><span class="c">以下为深圳作业实拍：库存箱、卷盘、托盘、料条与合并打包。图片用于说明作业环节，不对应特定订单、数量或库存承诺。</span></p>
+      <div class="tag"><span class="e">07 / Capability in Practice</span><span class="c">07 / 能力实拍</span></div>
+      <h2 class="big" style="margin-bottom:12px"><span class="e">Four things you can verify before you order</span><span class="c">下单之前，你可以核对的四件事</span></h2>
+      <p class="sub"><span class="e">Images taken during sourcing, stock handling and dispatch work in Shenzhen, grouped by what each set lets a buyer verify. They show the part formats and handling methods we work with; they do not represent a specific order, quantity or availability commitment.</span><span class="c">图片取自我们在深圳的采购、库存与发货作业过程，按“买家能核对什么”分组。图片说明我们经手的料件形态与处理方式，不对应特定订单、数量或可供货承诺。</span></p>
     </div>
-    <div class="opgrid">
-      <figure>
-        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/S3S1b4ldlomdgfxaoFaczwV5nrh" alt="Stock carton of reels" loading="lazy">
-        <figcaption><span class="e">Carton-level stock · picked by exact MPN</span><span class="c">整箱现货 · 按准确型号出库</span></figcaption>
-      </figure>
-      <figure>
-        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ELuJbk662oJK2rxSSxLcOyOwnId" alt="IC trays under check" loading="lazy">
-        <figcaption><span class="e">Tray check · package, marking, quantity</span><span class="c">托盘核对 · 封装、打字、数量</span></figcaption>
-      </figure>
-      <figure>
-        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JaoYbhJEgoY0rixpNAYc3zqNnFh" alt="Consolidated packing across suppliers" loading="lazy">
-        <figcaption><span class="e">Consolidated packing · several sources, one carton list</span><span class="c">合并打包 · 多家货源、一份装箱清单</span></figcaption>
-      </figure>
-      <figure>
-        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JcuRb2watopk9uxROj0cJexKn9d" alt="Passive components bagged and labeled" loading="lazy">
-        <figcaption><span class="e">Passive components · bagged with quantity label</span><span class="c">被动元件 · 分装并贴数量标签</span></figcaption>
-      </figure>
-      <figure>
-        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/IPwhbR4AfomFvWx2sX5cFcVsnCc" alt="Reel face with label" loading="lazy">
-        <figcaption><span class="e">Reel labels · quantity and date code read back</span><span class="c">卷盘标签 · 数量与批号复核</span></figcaption>
-      </figure>
-      <figure>
-        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/WqTGbNoZDoD0P9xJzBfceiDGnwd" alt="IC tray detail" loading="lazy">
-        <figcaption><span class="e">Tray detail · marking compared line by line</span><span class="c">托盘细节 · 打字逐行比对</span></figcaption>
-      </figure>
-      <figure>
-        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VEyxbEk99oi4gSxthVkcVYZ6ntb" alt="Cut-tape strips packed" loading="lazy">
-        <figcaption><span class="e">Cut-tape strips · packed for small-quantity orders</span><span class="c">剪切带料条 · 小批量分条包装</span></figcaption>
-      </figure>
-      <figure>
-        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/D9UcbgX02oijiAxHVZkcqTsanvd" alt="Component strip in ESD bag" loading="lazy">
-        <figcaption><span class="e">ESD handling · strip removed and checked</span><span class="c">防静电取料 · 取出料条核对</span></figcaption>
-      </figure>
-    </div>
-  </div>
-</section>
-
-<section class="sec soft" id="stock">
-  <div class="wrap">
-    <div class="ophead">
-      <div class="tag"><span class="e">08 / Stock &amp; Parts</span><span class="c">08 / 现货与料件</span></div>
-      <h2 class="big" style="margin-bottom:12px"><span class="e">What we handle, as it comes in</span><span class="c">我们经手的货</span></h2>
-      <p class="sub"><span class="e">Reels, trays, taped strips, bagged passives, connectors and cartons — photographed in our own stock and incoming inspection area. Images show the form these parts arrive and are stored in; they do not represent current stock, quantity or availability.</span><span class="c">卷盘、托盘、料条、分装被动元件、连接器与整箱——拍自我们自己的库存与进料检验区。图片展示的是这些料件的到货与存放形态，不代表当前库存、数量或可供货状态。</span></p>
-    </div>
-    <div class="opgrid">
-      <figure>
-        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RgOmbRPMuoZkeNxQlVTcJgVvn1g" alt="Taped strip with markings" loading="lazy">
-        <figcaption><span class="e">Taped strips · markings compared under magnification</span><span class="c">料条 · 打字放大比对</span></figcaption>
-      </figure>
-      <figure>
-        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/FUbUbrrx5oNCE0xoaPUc5053nxf" alt="Reel label" loading="lazy">
-        <figcaption><span class="e">Reel labels · MPN, lot and quantity read back</span><span class="c">卷盘标签 · 型号、批次、数量复核</span></figcaption>
-      </figure>
-      <figure>
-        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/LpRbbVXUBozMx9xnLEtcZnPTn5d" alt="Carton of reels" loading="lazy">
-        <figcaption><span class="e">Cartons and reels · picked per order line</span><span class="c">整箱与卷盘 · 按订单行出库</span></figcaption>
-      </figure>
-      <figure>
-        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/BxeBbliugoxEHzxKkQocmCebnGT" alt="Bagged stock with labels" loading="lazy">
-        <figcaption><span class="e">Bagged stock · labelled by MPN and quantity</span><span class="c">分装料袋 · 按型号与数量贴标</span></figcaption>
-      </figure>
-      <figure>
-        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/MPRabQTmNo8kGqxC1DTce0mfnfB" alt="Film capacitors bagged" loading="lazy">
-        <figcaption><span class="e">Passives · film, ceramic, resistors</span><span class="c">被动元件 · 薄膜、陶瓷、电阻</span></figcaption>
-      </figure>
-      <figure>
-        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JOTrbwbVqoitnqxymHGc76VUnad" alt="Connectors in tubes" loading="lazy">
-        <figcaption><span class="e">Connectors · tube packing, pin counts checked</span><span class="c">连接器 · 料管包装、位数核对</span></figcaption>
-      </figure>
-      <figure>
-        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/SFhnbtqEUoMXtMxprSPcDMqYnUf" alt="Trays stacked" loading="lazy">
-        <figcaption><span class="e">Trays · stacked and staged for picking</span><span class="c">托盘 · 叠放备料</span></figcaption>
-      </figure>
-      <figure>
-        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/BMkCbWenJoIUryxT05XcBX2ZnJb" alt="Small hardware in tray" loading="lazy">
-        <figcaption><span class="e">Small hardware · tray counts verified</span><span class="c">小件 · 托盘计数核对</span></figcaption>
-      </figure>
+    <div class="capgrid">
+      <article class="capcard">
+        <div class="caphead">
+          <span class="capno">01</span>
+          <h3><span class="e">Product Portfolio</span><span class="c">产品范围</span></h3>
+          <p><span class="e">Taped strips, BGA packages, tray-packed ICs and passive components — the four forms most BOM lines arrive in.</span><span class="c">编带料条、BGA 封装、托盘芯片与被动元件——BOM 上大多数行就是这四种到货形态。</span></p>
+        </div>
+        <div class="capimgs">
+          <figure><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RgOmbRPMuoZkeNxQlVTcJgVvn1g" alt="Taped strip, carriers under magnification" loading="lazy"></figure>
+          <figure><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/YzOkbo0gUomI1PxIrgFcsqTfntb" alt="BGA package, solder ball array" loading="lazy"></figure>
+          <figure><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ELuJbk662oJK2rxSSxLcOyOwnId" alt="ICs in original trays" loading="lazy"></figure>
+          <figure><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/MPRabQTmNo8kGqxC1DTce0mfnfB" alt="Film capacitors, taped and bagged" loading="lazy"></figure>
+        </div>
+      </article>
+      <article class="capcard">
+        <div class="caphead">
+          <span class="capno">02</span>
+          <h3><span class="e">Quality Inspection</span><span class="c">品质核对</span></h3>
+          <p><span class="e">Marking read under magnification, package and pin count checked, original reel labels read back: MPN, lot and quantity.</span><span class="c">放大比对打字、核对封装与脚位、回读原厂卷盘标签上的型号、批次与数量。</span></p>
+        </div>
+        <div class="capimgs">
+          <figure><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/MTM0bm3RDoVagCx3QqucRwJ5nrb" alt="Marking compared under magnification" loading="lazy"></figure>
+          <figure><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/BMkCbWenJoIUryxT05XcBX2ZnJb" alt="Trays checked for quantity and pin count" loading="lazy"></figure>
+          <figure><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/FUbUbrrx5oNCE0xoaPUc5053nxf" alt="Original reel label with MPN, lot and quantity" loading="lazy"></figure>
+          <figure><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/D9UcbgX02oijiAxHVZkcqTsanvd" alt="Strip taken out of the ESD bag for checking" loading="lazy"></figure>
+        </div>
+      </article>
+      <article class="capcard">
+        <div class="caphead">
+          <span class="capno">03</span>
+          <h3><span class="e">Inventory & Sourcing</span><span class="c">库存与采购作业</span></h3>
+          <p><span class="e">Reels racked by MPN, cartons opened and picked per order line, trays staged for kitting; shortage lines worked across several sources.</span><span class="c">卷盘按型号上架，整箱开封按订单行取料，托盘叠放备料；缺料按多家货源并行推进。</span></p>
+        </div>
+        <div class="capimgs">
+          <figure><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ERQ3bdKVFoY90jxkPf8cSOrSnHe" alt="Reels racked in the stock area" loading="lazy"></figure>
+          <figure><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/IzZJbIUpSo0u8xxdj9Ic0zvXnwg" alt="Aisle of racked reels" loading="lazy"></figure>
+          <figure><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/LpRbbVXUBozMx9xnLEtcZnPTn5d" alt="Cartons of reels opened for picking" loading="lazy"></figure>
+          <figure><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/SFhnbtqEUoMXtMxprSPcDMqYnUf" alt="Trays stacked and staged for kitting" loading="lazy"></figure>
+        </div>
+      </article>
+      <article class="capcard">
+        <div class="caphead">
+          <span class="capno">04</span>
+          <h3><span class="e">Global Delivery</span><span class="c">包装与国际交付</span></h3>
+          <p><span class="e">Cut tape and partial reels re-bagged with quantity labels, several sources consolidated into one carton list, ESD packing before release.</span><span class="c">剪切带与拆盘料重新分装并贴数量标签，多家货源合并成一份装箱清单，放行前做防静电包装。</span></p>
+        </div>
+        <div class="capimgs">
+          <figure><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JaoYbhJEgoY0rixpNAYc3zqNnFh" alt="Consolidated packing across sources" loading="lazy"></figure>
+          <figure><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VEyxbEk99oi4gSxthVkcVYZ6ntb" alt="Cut-tape strips packed for small quantities" loading="lazy"></figure>
+          <figure><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/LVkjbTmJ2osUp0x8CKuck4BqnMg" alt="ESD packing before dispatch" loading="lazy"></figure>
+          <figure><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/BxeBbliugoxEHzxKkQocmCebnGT" alt="Re-bagged parts labelled by MPN and quantity" loading="lazy"></figure>
+        </div>
+      </article>
     </div>
   </div>
 </section>
@@ -636,7 +624,7 @@
   <div class="wrap">
     <div class="abrow">
       <div>
-        <div class="tag"><span class="e">09 / About Us</span><span class="c">09 / 关于我们</span></div>
+        <div class="tag"><span class="e">08 / About Us</span><span class="c">08 / 关于我们</span></div>
         <h2 class="big" style="margin-bottom:10px"><span class="e">Your Trusted Partner in Electronic Components Sourcing &amp; Supply</span><span class="c">值得信赖的电子元器件采购与供应伙伴</span></h2>
         <p class="abkicker"><span class="e">Shenzhen Kaiwoze Technology Co., Ltd. · Shenzhen, China</span><span class="c">深圳市凯沃泽科技有限公司 · 中国深圳</span></p>
         <p><span class="e">KAIWOZE is an electronic components sourcing and supply chain service provider based in Shenzhen, China, connecting qualified global component resources with the procurement needs of electronics manufacturers, distributors and supply chain partners.</span><span class="c">凯沃泽是立足深圳的电子元器件采购与供应链服务商，把合格的全球元器件资源与电子制造企业、分销商及供应链伙伴的采购需求对接起来。</span></p>
@@ -650,7 +638,7 @@
       <div>
         <div class="facts">
           <div><span><span class="e">BASE</span><span class="c">所在地</span></span><b><span class="e">Shenzhen, China</span><span class="c">中国深圳</span></b></div>
-          <div><span><span class="e">PHONES</span><span class="c">电话</span></span><b>+86 136 7040 1958<br>+86 158 1510 0606</b></div>
+          <div><span><span class="e">PHONE</span><span class="c">电话</span></span><b>+86 132 6552 5312</b></div>
           <div><span><span class="e">BRANDS</span><span class="c">品牌线</span></span><b><span class="e">20 mainstream lines</span><span class="c">20 条主流品牌线</span></b></div>
           <div><span><span class="e">RESPONSE</span><span class="c">响应</span></span><b><span class="e">≤ 1 business day</span><span class="c">一个工作日内</span></b></div>
           <div><span><span class="e">LANGUAGES</span><span class="c">语言</span></span><b><span class="e">English / 中文</span><span class="c">中文 / English</span></b></div>
@@ -661,7 +649,7 @@
         <div class="talk" style="text-align:left;align-items:flex-start">
           <h3><span class="e">Send a requirement</span><span class="c">发送采购需求</span></h3>
           <p><span class="e">Part number, BOM or project requirement — answered line by line within one business day.</span><span class="c">型号、BOM 或项目需求，一个工作日内逐行回复。</span></p>
-          <a class="btn btn-brand sm" href="mailto:sherry029570@gmail.com?subject=RFQ%20%2F%20BOM%20for%20quotation"><span class="e">Email a BOM</span><span class="c">邮件发 BOM</span></a>
+          <a class="btn btn-brand sm" href="mailto:postmaster@kaiwoze.com?subject=RFQ%20%2F%20BOM%20for%20quotation"><span class="e">Email a BOM</span><span class="c">邮件发 BOM</span></a>
         </div>
       </div>
     </div>
@@ -671,7 +659,7 @@
 <section class="rfq" id="rfq">
   <div class="wrap grid">
     <div>
-      <div class="tag"><span class="e">10 / Contact Us</span><span class="c">10 / 联系我们</span></div>
+      <div class="tag"><span class="e">09 / Contact Us</span><span class="c">09 / 联系我们</span></div>
       <h2><span class="e">Submit a sourcing<br>requirement.</span><span class="c">提交采购<br>需求。</span></h2>
       <p class="lead"><span class="e">Paste the lines, attach an Excel or CSV, or email the file directly. No data is stored on this page — the form opens your mail client with the details pre-filled.</span><span class="c">可粘贴明细、附加 Excel 或 CSV，或直接邮件发送文件。本页面不存储任何数据——提交流程会打开邮件客户端并预填内容。</span></p>
       <ul class="clist">
@@ -681,8 +669,8 @@
         <li><span class="e">NDA available on request</span><span class="c">可按需签署 NDA</span></li>
       </ul>
       <div class="cmeta">
-        <div>EMAIL · <a href="mailto:sherry029570@gmail.com">sherry029570@gmail.com</a></div>
-        <div>PHONE / WHATSAPP · <a href="tel:+8613670401958">+86 136 7040 1958</a><br><span style="padding-left:0">· <a href="tel:+8615815100606">+86 158 1510 0606</a></span></div>
+        <div>EMAIL · <a href="mailto:postmaster@kaiwoze.com">postmaster@kaiwoze.com</a></div>
+        <div>PHONE / WHATSAPP · <a href="tel:+8613265525312">+86 132 6552 5312</a></div>
         <div><span class="e">HOURS · Mon–Fri 09:30–18:30 (GMT+8)</span><span class="c">工作时间 · 周一至周五 09:30–18:30（GMT+8）</span></div>
       </div>
     </div>
@@ -712,7 +700,7 @@
         <button class="btn btn-line" id="copyRfq"><span class="e">Copy list</span><span class="c">复制清单</span></button>
       </div>
       <div class="okbox" id="okBox"></div>
-      <div class="fnote"><span class="e">Submitting opens your mail client with the content pre-filled. If nothing opens, email <a href="mailto:sherry029570@gmail.com" style="color:var(--brand)">sherry029570@gmail.com</a> directly.</span><span class="c">提交会打开你的邮件客户端并预填内容。如果没反应，直接发到 <a href="mailto:sherry029570@gmail.com" style="color:var(--brand)">sherry029570@gmail.com</a>。</span></div>
+      <div class="fnote"><span class="e">Submitting opens your mail client with the content pre-filled. If nothing opens, email <a href="mailto:postmaster@kaiwoze.com" style="color:var(--brand)">postmaster@kaiwoze.com</a> directly.</span><span class="c">提交会打开你的邮件客户端并预填内容。如果没反应，直接发到 <a href="mailto:postmaster@kaiwoze.com" style="color:var(--brand)">postmaster@kaiwoze.com</a>。</span></div>
     </div>
   </div>
 </section>
@@ -732,23 +720,18 @@
         <a href="#brands"><span class="e">Brands</span><span class="c">优势品牌</span></a>
         <a href="#services"><span class="e">Services</span><span class="c">服务</span></a>
         <a href="#quality"><span class="e">Quality</span><span class="c">品质</span></a>
-        <a href="#operations"><span class="e">Operations</span><span class="c">作业现场</span></a>
-        <a href="#stock"><span class="e">Stock</span><span class="c">现货实拍</span></a>
+        <a href="#capability"><span class="e">Capability</span><span class="c">能力实拍</span></a>
         <a href="#industries"><span class="e">Industries</span><span class="c">行业</span></a>
         <a href="#rfq"><span class="e">Contact Us</span><span class="c">联系我们</span></a>
       </nav>
       <div class="fc">
-        <a href="mailto:sherry029570@gmail.com">
+        <a href="mailto:postmaster@kaiwoze.com">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
-          sherry029570@gmail.com
+          postmaster@kaiwoze.com
         </a>
-        <a href="tel:+8613670401958">
+        <a href="tel:+8613265525312">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h3.5l2 4.5-2.2 1.6a12 12 0 0 0 6.1 6.1l1.6-2.2L20.5 15V18a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 3 5.2A2 2 0 0 1 5 3z"/></svg>
-          +86 136 7040 1958
-        </a>
-        <a href="tel:+8615815100606">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h3.5l2 4.5-2.2 1.6a12 12 0 0 0 6.1 6.1l1.6-2.2L20.5 15V18a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 3 5.2A2 2 0 0 1 5 3z"/></svg>
-          +86 158 1510 0606
+          +86 132 6552 5312
         </a>
         <span>
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
@@ -756,10 +739,10 @@
         </span>
       </div>
       <div class="soc">
-        <a href="mailto:sherry029570@gmail.com" aria-label="Email">
+        <a href="mailto:postmaster@kaiwoze.com" aria-label="Email">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
         </a>
-        <a href="https://wa.me/8613670401958" target="_blank" rel="noopener" aria-label="WhatsApp">
+        <a href="https://wa.me/8613265525312" target="_blank" rel="noopener" aria-label="WhatsApp">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-4-7.5"/><path d="M21 3v5h-5"/><path d="M8 9h8M8 13h5"/></svg>
         </a>
       </div>
@@ -771,7 +754,7 @@
   </div>
 </footer>
 
-<a class="fab" href="https://wa.me/8613670401958?text=Hi%2C%20I%20would%20like%20a%20quotation" target="_blank" rel="noopener">
+<a class="fab" href="https://wa.me/8613265525312?text=Hi%2C%20I%20would%20like%20a%20quotation" target="_blank" rel="noopener">
   <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm0 2a8 8 0 1 1-4.1 14.9l-.4-.2-2.7.7.7-2.6-.2-.4A8 8 0 0 1 12 4z"/></svg>
   WhatsApp
 </a>
@@ -791,14 +774,14 @@ const T = {
   en:{ noLine:"Add at least one part line, or attach a CSV.",
        sent:n => "Your mail client should open with " + n + " line(s).",
        remember:name => " Remember to attach " + name + ".",
-       ifNothing:' If nothing happens, email <a href="mailto:sherry029570@gmail.com">sherry029570@gmail.com</a>.',
+       ifNothing:' If nothing happens, email <a href="mailto:postmaster@kaiwoze.com">postmaster@kaiwoze.com</a>.',
        copied:"Copied", csv:n => "Loaded " + n + " lines from CSV.",
        xls:"Excel selected — attach it to the email when it opens.",
        pick:"Choose Excel / CSV" },
   zh:{ noLine:"至少填一行料号，或附一个 CSV。",
        sent:n => "邮件客户端应已打开，带 " + n + " 行。",
        remember:name => " 记得把 " + name + " 作为附件加上。",
-       ifNothing:' 如果没有反应，直接发到 <a href="mailto:sherry029570@gmail.com">sherry029570@gmail.com</a>。',
+       ifNothing:' 如果没有反应，直接发到 <a href="mailto:postmaster@kaiwoze.com">postmaster@kaiwoze.com</a>。',
        copied:"已复制", csv:n => "已从 CSV 读入 " + n + " 行。",
        xls:"已选 Excel — 邮件打开后请把它作为附件加上。",
        pick:"选择 Excel / CSV" }
@@ -867,7 +850,7 @@ $("#sendRfq").addEventListener("click", () => {
   const ok = $("#okBox"), t = T[LANG];
   if (!lines.length){ ok.classList.add("on"); ok.textContent = t.noLine; return; }
   const file = $("#fFile").files[0];
-  window.location.href = "mailto:sherry029570@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+  window.location.href = "mailto:postmaster@kaiwoze.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
   ok.classList.add("on");
   ok.innerHTML = t.sent(lines.length) + (file ? "<b>" + t.remember(file.name) + "</b>" : "") + t.ifNothing;
 });
