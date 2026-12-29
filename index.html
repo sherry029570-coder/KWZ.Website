@@ -126,14 +126,15 @@
   /* services */
   .srow{display:grid;grid-template-columns:.55fr 1.45fr;gap:40px;align-items:start}
   .svc{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-  .svc .card{position:relative;border-radius:11px;overflow:hidden;background:#0b1c31;min-height:320px;display:flex;flex-direction:column;justify-content:flex-end;text-align:center;isolation:isolate}
-  .svc .card .ph{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;transition:.4s}
-  .svc .card:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(6,18,34,.55) 0%,rgba(6,18,34,.72) 45%,rgba(6,18,34,.92) 100%)}
-  .svc .card:hover .ph{transform:scale(1.05)}
-  .svc .txt{padding:24px 18px;color:#e8f1fa}
-  .svc .ic{width:44px;height:44px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(255,255,255,.35);color:#fff;background:rgba(255,255,255,.08)}
-  .svc .txt h3{color:#fff;font-size:16.5px;margin-bottom:8px;line-height:1.3}
-  .svc .txt p{margin:0;font-size:12.4px;line-height:1.6;color:#c2d3e4}
+  .svc .card{position:relative;border-radius:12px;overflow:hidden;background:#fff;border:1px solid #e9eef6;display:flex;flex-direction:column;text-align:left;box-shadow:0 18px 34px -34px rgba(11,44,77,.45)}
+  .svc .card:before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--brand)}
+  .svc .txt{padding:20px 18px 20px;color:#2f4256}
+  .svc .ic{width:38px;height:38px;margin:0 0 12px;border-radius:10px;display:grid;place-items:center;background:#eef4ff;color:var(--brand)}
+  .svc .txt h3{color:var(--ink);font-size:15.4px;margin:0 0 10px;line-height:1.3}
+  .svc ul.cs{margin:0;padding:0;list-style:none}
+  .svc ul.cs li{position:relative;padding-left:13px;font-size:12.2px;line-height:1.58;color:#66788c;margin-bottom:6px}
+  .svc ul.cs li:last-child{margin-bottom:0}
+  .svc ul.cs li:before{content:"";position:absolute;left:0;top:7px;width:5px;height:5px;border-radius:50%;background:var(--brand);opacity:.5}
 
   /* quality + industries row */
   .qrow{display:grid;grid-template-columns:1.02fr 1fr .82fr;gap:26px;align-items:stretch}
@@ -241,7 +242,6 @@
   @media(max-width:700px){
     .trustcard{grid-template-columns:1fr}
     .svc{grid-template-columns:1fr}
-    .svc .card{min-height:250px}
     .qrow,.gates4{grid-template-columns:1fr}
     .bwall{grid-template-columns:1fr 1fr}
     .bwall .bt{height:80px}
@@ -256,6 +256,15 @@
   .mnav{display:none;border-bottom:1px solid var(--line);background:#fff}
   .mnav.on{display:block}
   .mnav a{display:block;padding:13px 4vw;border-top:1px solid var(--line);font-size:14px;font-weight:600;color:#2f4256}
+  /* ---------- about kicker ---------- */
+  .abkicker{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--brand);font-weight:700;margin:0 0 16px}
+  /* ---------- operations gallery ---------- */  .ophead{max-width:780px;margin-bottom:28px}
+  .opgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .opgrid figure{margin:0;background:#fff;border:1px solid #e8eef7;border-radius:14px;overflow:hidden;box-shadow:0 18px 36px -32px rgba(11,44,77,.4)}
+  .opgrid img{display:block;width:100%;height:215px;object-fit:cover}
+  .opgrid figcaption{padding:12px 14px 14px;font-size:12.3px;color:#7b8b9f;line-height:1.5}
+  @media(max-width:1024px){.opgrid{grid-template-columns:1fr 1fr}}
+  @media(max-width:620px){.opgrid{grid-template-columns:1fr}.opgrid img{height:190px}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"Shenzhen Kaiwoze Technology Co., Ltd.","alternateName":"KAIWOZE 凯沃泽科技","description":"Electronic components sourcing, shortage and EOL sourcing, and BOM-based procurement support based in Shenzhen, China.","address":{"@type":"PostalAddress","addressLocality":"Shenzhen","addressRegion":"Guangdong","addressCountry":"CN"},"email":"sherry029570@gmail.com","telephone":"+86 136 7040 1958"}
@@ -322,13 +331,13 @@
   </div>
   <div class="wrap">
     <div class="eyebrow"><span class="e">SHENZHEN KAIWOZE TECHNOLOGY CO., LTD.</span><span class="c">深圳市凯沃泽科技有限公司</span></div>
-    <h1 id="hSlide"><span class="e">Send one BOM.<br>Get every line answered.</span><span class="c">一张 BOM 发过来。<br>每一行都给你回话。</span></h1>
-    <p class="lead" id="pSlide"><span class="e">Shortage, allocated and end-of-life lines are what we quote every day — plus the standard parts around them. Stock status, price and a ship date come back per line, inside one business day.</span><span class="c">缺货、被分配、停产这几类料是我们每天在报的，连同它们周边的常规料一起。每行都给货况、价格和发货日，一个工作日内回你。</span></p>
+    <h1 id="hSlide"><span class="e">Electronic components.<br>Sourced with traceability.</span><span class="c">电子元器件。<br>可追溯的采购来源。</span></h1>
+    <p class="lead" id="pSlide"><span class="e">KAIWOZE supplies OEM, EMS and manufacturing customers from Shenzhen: multi-channel sourcing for production demand, shortage and end-of-life requirements, and BOM procurement coordination. Availability, lot documentation and commercial terms are confirmed per inquiry.</span><span class="c">凯沃泽立足深圳，为 OEM、EMS 及制造企业提供多渠道元器件供应：覆盖量产需求、紧缺与停产物料，以及 BOM 配套采购协调。库存、批次资料与商务条件按每次询价确认。</span></p>
     <div class="cta">
-      <a class="btn btn-brand" href="#rfq"><span class="e">Request a Quote</span><span class="c">发起询价</span>
+      <a class="btn btn-brand" href="#rfq"><span class="e">Submit an RFQ</span><span class="c">提交询价</span>
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
       </a>
-      <a class="btn btn-ghost" href="#quality"><span class="e">See how an order is checked</span><span class="c">看看订单是怎么核的</span></a>
+      <a class="btn btn-ghost" href="#services"><span class="e">Review our capabilities</span><span class="c">了解业务能力</span></a>
     </div>
     <div class="dots" id="dots"><i class="on" data-i="0"></i><i data-i="1"></i><i data-i="2"></i></div>
   </div>
@@ -339,19 +348,19 @@
     <div class="trustcard">
       <div class="it">
         <div class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/></svg></div>
-        <div><b><span class="e">Two vetted channels</span><span class="c">只用两类审核过的渠道</span></b><p><span class="e">Factory surplus and screened trading partners. A new source starts on a small order.</span><span class="c">原厂余料与筛选过的贸易商。新货源一律先走小单。</span></p></div>
+        <div><b><span class="e">Multi-brand coverage</span><span class="c">多品牌覆盖</span></b><p><span class="e">Semiconductors, memory, power, analog, interface and passive components across 20 mainstream brand lines.</span><span class="c">覆盖半导体、存储、电源管理、模拟、接口与被动元件，20 条主流品牌线。</span></p></div>
       </div>
       <div class="it">
         <div class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7L9 18l-5-5"/></svg></div>
-        <div><b><span class="e">Every line answered</span><span class="c">每一行都有回复</span></b><p><span class="e">A line still being checked comes back with the status of that check, not silence.</span><span class="c">还在核的行，也会告诉你核到哪一步，不会没有下文。</span></p></div>
+        <div><b><span class="e">Multi-channel sourcing</span><span class="c">多渠道寻源</span></b><p><span class="e">Spot stock held in Shenzhen; qualified channel partners where a line is not held.</span><span class="c">深圳自有现货，未备货的型号由合格渠道补充。</span></p></div>
       </div>
       <div class="it">
         <div class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h13v10H3z"/><path d="M16 10h3l2 3v4h-5"/><circle cx="7" cy="19" r="1.6"/><circle cx="18" cy="19" r="1.6"/></svg></div>
-        <div><b><span class="e">One order, not five</span><span class="c">一张订单，不是五张</span></b><p><span class="e">Suppliers behind your BOM pulled into one packing list, one invoice, one ship date.</span><span class="c">BOM 背后的多家供应商并成一份装箱单、一张发票、一个发货日。</span></p></div>
+        <div><b><span class="e">Lot-level verification</span><span class="c">批次级核验</span></b><p><span class="e">Source, date code, packing and available lot documentation reviewed before purchase.</span><span class="c">采购前核对货源、批次、包装及可提供的批次资料。</span></p></div>
       </div>
       <div class="it">
         <div class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L21 21"/></svg></div>
-        <div><b><span class="e">Inspection scope in writing</span><span class="c">检测项书面确认</span></b><p><span class="e">Visual, marking, solderability, X-RAY where applicable — confirmed per order.</span><span class="c">外观、打字、可焊性，必要时 X-RAY，逐单书面确认。</span></p></div>
+        <div><b><span class="e">Line-by-line quotation</span><span class="c">逐行报价</span></b><p><span class="e">MPN, quantity, required date and commercial terms answered per line within one business day.</span><span class="c">型号、数量、需求日期与商务条件逐行回复，一个工作日内。</span></p></div>
       </div>
     </div>
   </div>
@@ -363,7 +372,7 @@
       <div class="side">
         <div class="tag"><span class="e">03 / Brands</span><span class="c">03 / 优势品牌</span></div>
         <h2 class="big"><span class="e">Advantage Brands</span><span class="c">优势品牌</span></h2>
-        <p class="sub"><span class="e">The lines we can actually source week in, week out. If a brand is not on this wall, ask anyway — that is usually the whole reason people call a sourcing partner.</span><span class="c">每周真正拿得到货的品牌线。墙上没有的也尽管问——能寻源，才需要找采购服务商。</span></p>
+        <p class="sub"><span class="e">Coverage spans international semiconductor manufacturers and established Chinese brands. Availability, channel and commercial terms are confirmed against each inquiry.</span><span class="c">覆盖国际半导体厂商与国内重点品牌。具体库存、渠道与商务条件以每次询价确认为准。</span></p>
         <a class="btn btn-line sm" href="#rfq" style="margin-top:18px"><span class="e">Ask for a brand</span><span class="c">询问其他品牌</span>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
         </a>
@@ -399,44 +408,56 @@
   <div class="wrap">
     <div class="srow">
       <div class="side">
-        <div class="tag"><span class="e">04 / Services</span><span class="c">04 / 服务</span></div>
-        <h2 class="big"><span class="e">Our Services</span><span class="c">我们的服务</span></h2>
-        <p class="sub"><span class="e">Four ways a line gets bought: from our own stock, from a shortage search, as part of a BOM, or as an export order that leaves Shenzhen. Same reply format in all four.</span><span class="c">一条料有四种买法：从我们的现货里拿、做缺货寻找、随 BOM 整单采购、或作为出口订单从深圳发出。四种都是同一套回复格式。</span></p>
-        <a class="btn btn-line sm" href="#rfq" style="margin-top:18px"><span class="e">Explore More</span><span class="c">了解更多</span>
+        <div class="tag"><span class="e">04 / Sourcing Solutions</span><span class="c">04 / 采购方案</span></div>
+        <h2 class="big"><span class="e">Sourcing Solutions</span><span class="c">采购方案</span></h2>
+        <p class="sub"><span class="e">Different components do not suit the same sourcing route. Part, quantity, lead time, traceability expectation and commercial terms are assessed before options are proposed.</span><span class="c">不同元器件不适合同一条采购路径。我们结合型号、数量、交期、追溯要求与商务条件，评估可行方案。</span></p>
+        <a class="btn btn-line sm" href="#rfq" style="margin-top:18px"><span class="e">Discuss a requirement</span><span class="c">沟通需求</span>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
         </a>
       </div>
       <div class="svc">
         <div class="card">
-          <img class="ph" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/FYalbVswfooVVUxwAhEcxetbn9f" alt="Reels on stock shelves">
           <div class="txt">
             <div class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8l-9-5-9 5v8l9 5 9-5z"/><path d="M3.3 7.5L12 12.5l8.7-5M12 22v-9.5"/></svg></div>
             <h3><span class="e">Spot Distribution</span><span class="c">现货分销</span></h3>
-            <p><span class="e">Reels, trays and cut tape on hand. Quantity and ship date confirmed per line before you commit.</span><span class="c">卷盘、托盘、剪切带现货在手。数量与发货日逐行确认后再下单。</span></p>
+                        <ul class="cs">
+              <li><span class="e">Stock held in Shenzhen, picked by exact MPN, package and date code</span><span class="c">深圳自有库存，按型号、封装、批次出库</span></li>
+              <li><span class="e">Cut tape, partial reels and small quantities supported</span><span class="c">支持剪切带、拆盘与小批量</span></li>
+              <li><span class="e">Quoted with available quantity and ship date</span><span class="c">报价含可用数量与发货日</span></li>
+            </ul>
           </div>
         </div>
         <div class="card">
-          <img class="ph" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/MLGlb7ulQoZKf1x435GcdcVInYf" alt="Close-up of a semiconductor die">
           <div class="txt">
             <div class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></div>
             <h3><span class="e">Shortage &amp; EOL Sourcing</span><span class="c">缺货与停产寻源</span></h3>
-            <p><span class="e">Allocated, obsolete, long lead. We quote what we can verify and flag the line still being checked.</span><span class="c">被分配、已停产、长交期。能核实的才报价，还在核的行会标明。</span></p>
+                        <ul class="cs">
+              <li><span class="e">Allocated, long-lead and obsolete parts reviewed line by line</span><span class="c">配额、长交期与停产物料逐行评估</span></li>
+              <li><span class="e">Alternative sources and cross-references proposed for engineering review</span><span class="c">提供备选货源与交叉型号供工程评估</span></li>
+              <li><span class="e">Every option quoted with lead time, MOQ and lot information</span><span class="c">每个方案附交期、起订量与批次信息</span></li>
+            </ul>
           </div>
         </div>
         <div class="card">
-          <img class="ph" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Ug7qb2Z8VoaRNExbalCcZ9Z0nEe" alt="ESD bags, reels and packing station">
           <div class="txt">
             <div class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div>
             <h3><span class="e">BOM-Based Procurement</span><span class="c">BOM 整单采购</span></h3>
-            <p><span class="e">One order from several suppliers: one packing list, one invoice, one ship date to track.</span><span class="c">多家供应商并成一张订单：一份装箱单、一张发票、一个可跟的发货日。</span></p>
+                        <ul class="cs">
+              <li><span class="e">One quotation covering every line of the BOM</span><span class="c">一份报价覆盖整张 BOM 的每一行</span></li>
+              <li><span class="e">Several suppliers consolidated into one packing list and one shipment</span><span class="c">多家供应商并成一份装箱单、一次发货</span></li>
+              <li><span class="e">One named contact from inquiry to delivery</span><span class="c">从询价到交付只对一个对接人</span></li>
+            </ul>
           </div>
         </div>
         <div class="card">
-          <img class="ph" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/P96NbBPOIoqFw3xKoetcHQ4dnAl" alt="Export desk in Shenzhen office">
           <div class="txt">
             <div class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.5 9h17M3.5 15h17M12 3c2.6 3 2.6 15 0 18M12 3c-2.6 3-2.6 15 0 18"/></svg></div>
             <h3><span class="e">Global Supply</span><span class="c">全球供货</span></h3>
-            <p><span class="e">Export documents, courier or freight, and a photo of the carton before it leaves Shenzhen.</span><span class="c">出口单证、快递或空运，出货前把箱子拍照给你。</span></p>
+                        <ul class="cs">
+              <li><span class="e">Courier or air freight booked to your delivery window</span><span class="c">快递或空运按到货窗口安排</span></li>
+              <li><span class="e">Export documents prepared according to destination</span><span class="c">出口单证按目的地准备</span></li>
+              <li><span class="e">Carton photos and tracking number sent before dispatch</span><span class="c">出货前提供箱照与运单号</span></li>
+            </ul>
           </div>
         </div>
       </div>
@@ -448,18 +469,18 @@
   <div class="wrap">
     <div class="qrow">
       <div class="box">
-        <div class="tag"><span class="e">05 / Quality Assurance</span><span class="c">05 / 品质与流程</span></div>
-        <h2><span class="e">How an order is checked</span><span class="c">一张订单是怎么核过的</span></h2>
-        <p class="sub"><span class="e">Whichever inspection item you want is agreed in writing before we buy — we do not promise the same checklist to every customer.</span><span class="c">你要检哪几项，进货前书面确认——我们不对每个客户承诺同一张清单。</span></p>
+        <div class="tag"><span class="e">05 / Quality &amp; Order Control</span><span class="c">05 / 品质与订单管控</span></div>
+        <h2><span class="e">Quality &amp; Order Control</span><span class="c">品质与订单管控</span></h2>
+        <p class="sub"><span class="e">Inspection and documentation requirements vary by product, source and customer specification. The applicable scope is confirmed before purchase; third-party laboratory testing is arranged on request.</span><span class="c">检测与资料要求随产品、货源及客户规范而不同。采购前确认适用范围，需要时安排第三方实验室检测。</span></p>
         <figure>
           <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ILP5bADRcoN2iaxYaQGcB3iZnjg" alt="Inspection bench">
-          <figcaption><span class="e">Bench · visual check before packing</span><span class="c">检测台 · 打包前的外观核对</span></figcaption>
+          <figcaption><span class="e">Incoming inspection bench · visual and marking checks</span><span class="c">进料检测台 · 外观与打字核对</span></figcaption>
         </figure>
       </div>
       <div class="box" id="industries">
         <div class="tag"><span class="e">06 / Industries We Serve</span><span class="c">06 / 行业应用</span></div>
         <h2><span class="e">Who we supply</span><span class="c">我们服务哪些客户</span></h2>
-        <p class="sub"><span class="e">Mostly EMS and OEM buyers, plus R&amp;D teams that need a part next week rather than next quarter.</span><span class="c">主要是 EMS 与 OEM 采购，加上下周就要料、等不到下个季度的研发团队。</span></p>
+        <p class="sub"><span class="e">Component requirements differ by application. Sourcing inquiries are supported across electronics manufacturing segments.</span><span class="c">不同应用对规格、品质与交付要求不同，我们面向多个电子制造领域提供寻源支持。</span></p>
         <div class="ind">
           <div class="it">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M6 21V8l6-4 6 4v13"/><path d="M10 12h4M10 16h4"/></svg>
@@ -489,8 +510,8 @@
       </div>
       <div class="talk">
         <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13v-1a8 8 0 0 1 16 0v1"/><path d="M4 13h2.4v5H6a2 2 0 0 1-2-2zM20 13h-2.4v5H18a2 2 0 0 0 2-2z"/></svg></div>
-        <h3><span class="e">Let's get in touch</span><span class="c">先聊一下</span></h3>
-        <p><span class="e">Send your BOM or a single line. One reply, every line answered.</span><span class="c">发整张 BOM 或一行料过来。一封回复，每一行都答。</span></p>
+        <h3><span class="e">Discuss a Requirement</span><span class="c">沟通采购需求</span></h3>
+        <p><span class="e">Send a BOM or a single line; lines are answered within one business day.</span><span class="c">可发送整份 BOM 或单个型号，一个工作日内逐行回复。</span></p>
         <a class="btn btn-brand sm" href="#rfq"><span class="e">Contact Us</span><span class="c">联系我们</span>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
         </a>
@@ -499,39 +520,128 @@
 
     <div class="gates4">
       <div class="g">
-        <div class="n">GATE 01</div>
-        <b><span class="e">Supplier screening</span><span class="c">供应商审核</span></b>
-        <p><span class="e">Three questions before a source is used: how many orders we have placed with them, how they settled the last claim, and whether the parts came off the line or out of leftover stock. A new source starts on a small order.</span><span class="c">用一个新货源之前先问三件事：跟它下过多少单、上一次索赔是怎么处理的、这批货是从产线下线还是清出来的尾料。新货源一律先走小单。</span></p>
+        <div class="n">STEP 01</div>
+        <b><span class="e">Requirement review</span><span class="c">需求与规格确认</span></b>
+        <p><span class="e">MPN, manufacturer, package, quantity, date code and delivery requirement confirmed in writing before sourcing starts.</span><span class="c">寻源前书面确认型号、品牌、封装、数量、批次与交付要求。</span></p>
       </div>
       <div class="g">
-        <div class="n">GATE 02</div>
-        <b><span class="e">Part &amp; lot matching</span><span class="c">型号与批号核对</span></b>
-        <p><span class="e">MPN, suffix, package, date code and quantity checked against your line item — not against a catalogue page.</span><span class="c">型号、后缀、封装、批号、数量逐项对你清单上的那一行，不是对目录页。</span></p>
+        <div class="n">STEP 02</div>
+        <b><span class="e">Source &amp; documentation</span><span class="c">货源与资料核对</span></b>
+        <p><span class="e">Source information, labels, packing and available lot documentation reviewed before purchase.</span><span class="c">采购前核对货源信息及可提供的标签、包装与批次资料。</span></p>
       </div>
       <div class="g">
-        <div class="n">GATE 03</div>
-        <b><span class="e">Inspection scope agreed</span><span class="c">检测范围确认</span></b>
-        <p><span class="e">Visual, marking, solderability and X-RAY where applicable confirmed per order in writing. Lab testing is quoted as a separate line if you need it.</span><span class="c">外观、打字、可焊性，必要时 X-RAY，逐单书面确认。需要实验室检测就单独报价。</span></p>
+        <div class="n">STEP 03</div>
+        <b><span class="e">Agreed inspection</span><span class="c">按约定核验</span></b>
+        <p><span class="e">Visual and other agreed checks coordinated; third-party laboratory testing quoted separately when required.</span><span class="c">协调外观及双方约定的检查；需要时第三方检测单独报价。</span></p>
       </div>
       <div class="g">
-        <div class="n">GATE 04</div>
-        <b><span class="e">Packing &amp; documents</span><span class="c">包装与单证</span></b>
-        <p><span class="e">ESD-safe packing, a photo of the carton before dispatch, packing list and invoice in the format your ERP takes.</span><span class="c">防静电包装、出货前拍照，装箱单与发票按你系统能收的格式出。</span></p>
+        <div class="n">STEP 04</div>
+        <b><span class="e">Packing &amp; dispatch</span><span class="c">包装与出货</span></b>
+        <p><span class="e">Quantity, packing method, carton photo and shipping documents confirmed before dispatch.</span><span class="c">出货前确认数量、包装方式、箱照与运输单证。</span></p>
       </div>
     </div>
-    <p class="qnote"><span class="e">Third-party laboratory testing can be arranged on request — the report is issued by the laboratory, and the cost is quoted per line before we buy.</span><span class="c">可按需安排第三方实验室检测，报告由实验室出具，费用在进货前按行报价。</span></p>
+    <p class="qnote"><span class="e">Where a customer specification or destination requires third-party testing, the report is issued by the laboratory and the cost is quoted per line before purchase.</span><span class="c">如客户规范或目的地要求第三方检测，报告由实验室出具，费用在采购前按行报价。</span></p>
   </div>
 </section>
 
-<section class="sec soft" id="about">
+<section class="sec" id="operations">
+  <div class="wrap">
+    <div class="ophead">
+      <div class="tag"><span class="e">07 / Operations</span><span class="c">07 / 作业现场</span></div>
+      <h2 class="big" style="margin-bottom:12px"><span class="e">Inside our operation</span><span class="c">我们的作业现场</span></h2>
+      <p class="sub"><span class="e">Photographed in our Shenzhen operation: stock cartons, reels, trays, strips and consolidated packing. The images illustrate the process and do not represent a specific order, quantity or stock commitment.</span><span class="c">以下为深圳作业实拍：库存箱、卷盘、托盘、料条与合并打包。图片用于说明作业环节，不对应特定订单、数量或库存承诺。</span></p>
+    </div>
+    <div class="opgrid">
+      <figure>
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/S3S1b4ldlomdgfxaoFaczwV5nrh" alt="Stock carton of reels" loading="lazy">
+        <figcaption><span class="e">Carton-level stock · picked by exact MPN</span><span class="c">整箱现货 · 按准确型号出库</span></figcaption>
+      </figure>
+      <figure>
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ELuJbk662oJK2rxSSxLcOyOwnId" alt="IC trays under check" loading="lazy">
+        <figcaption><span class="e">Tray check · package, marking, quantity</span><span class="c">托盘核对 · 封装、打字、数量</span></figcaption>
+      </figure>
+      <figure>
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JaoYbhJEgoY0rixpNAYc3zqNnFh" alt="Consolidated packing across suppliers" loading="lazy">
+        <figcaption><span class="e">Consolidated packing · several sources, one carton list</span><span class="c">合并打包 · 多家货源、一份装箱清单</span></figcaption>
+      </figure>
+      <figure>
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JcuRb2watopk9uxROj0cJexKn9d" alt="Passive components bagged and labeled" loading="lazy">
+        <figcaption><span class="e">Passive components · bagged with quantity label</span><span class="c">被动元件 · 分装并贴数量标签</span></figcaption>
+      </figure>
+      <figure>
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/IPwhbR4AfomFvWx2sX5cFcVsnCc" alt="Reel face with label" loading="lazy">
+        <figcaption><span class="e">Reel labels · quantity and date code read back</span><span class="c">卷盘标签 · 数量与批号复核</span></figcaption>
+      </figure>
+      <figure>
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/WqTGbNoZDoD0P9xJzBfceiDGnwd" alt="IC tray detail" loading="lazy">
+        <figcaption><span class="e">Tray detail · marking compared line by line</span><span class="c">托盘细节 · 打字逐行比对</span></figcaption>
+      </figure>
+      <figure>
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VEyxbEk99oi4gSxthVkcVYZ6ntb" alt="Cut-tape strips packed" loading="lazy">
+        <figcaption><span class="e">Cut-tape strips · packed for small-quantity orders</span><span class="c">剪切带料条 · 小批量分条包装</span></figcaption>
+      </figure>
+      <figure>
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/D9UcbgX02oijiAxHVZkcqTsanvd" alt="Component strip in ESD bag" loading="lazy">
+        <figcaption><span class="e">ESD handling · strip removed and checked</span><span class="c">防静电取料 · 取出料条核对</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec soft" id="stock">
+  <div class="wrap">
+    <div class="ophead">
+      <div class="tag"><span class="e">08 / Stock &amp; Parts</span><span class="c">08 / 现货与料件</span></div>
+      <h2 class="big" style="margin-bottom:12px"><span class="e">What we handle, as it comes in</span><span class="c">我们经手的货</span></h2>
+      <p class="sub"><span class="e">Reels, trays, taped strips, bagged passives, connectors and cartons — photographed in our own stock and incoming inspection area. Images show the form these parts arrive and are stored in; they do not represent current stock, quantity or availability.</span><span class="c">卷盘、托盘、料条、分装被动元件、连接器与整箱——拍自我们自己的库存与进料检验区。图片展示的是这些料件的到货与存放形态，不代表当前库存、数量或可供货状态。</span></p>
+    </div>
+    <div class="opgrid">
+      <figure>
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RgOmbRPMuoZkeNxQlVTcJgVvn1g" alt="Taped strip with markings" loading="lazy">
+        <figcaption><span class="e">Taped strips · markings compared under magnification</span><span class="c">料条 · 打字放大比对</span></figcaption>
+      </figure>
+      <figure>
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/FUbUbrrx5oNCE0xoaPUc5053nxf" alt="Reel label" loading="lazy">
+        <figcaption><span class="e">Reel labels · MPN, lot and quantity read back</span><span class="c">卷盘标签 · 型号、批次、数量复核</span></figcaption>
+      </figure>
+      <figure>
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/LpRbbVXUBozMx9xnLEtcZnPTn5d" alt="Carton of reels" loading="lazy">
+        <figcaption><span class="e">Cartons and reels · picked per order line</span><span class="c">整箱与卷盘 · 按订单行出库</span></figcaption>
+      </figure>
+      <figure>
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/BxeBbliugoxEHzxKkQocmCebnGT" alt="Bagged stock with labels" loading="lazy">
+        <figcaption><span class="e">Bagged stock · labelled by MPN and quantity</span><span class="c">分装料袋 · 按型号与数量贴标</span></figcaption>
+      </figure>
+      <figure>
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/MPRabQTmNo8kGqxC1DTce0mfnfB" alt="Film capacitors bagged" loading="lazy">
+        <figcaption><span class="e">Passives · film, ceramic, resistors</span><span class="c">被动元件 · 薄膜、陶瓷、电阻</span></figcaption>
+      </figure>
+      <figure>
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JOTrbwbVqoitnqxymHGc76VUnad" alt="Connectors in tubes" loading="lazy">
+        <figcaption><span class="e">Connectors · tube packing, pin counts checked</span><span class="c">连接器 · 料管包装、位数核对</span></figcaption>
+      </figure>
+      <figure>
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/SFhnbtqEUoMXtMxprSPcDMqYnUf" alt="Trays stacked" loading="lazy">
+        <figcaption><span class="e">Trays · stacked and staged for picking</span><span class="c">托盘 · 叠放备料</span></figcaption>
+      </figure>
+      <figure>
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/BMkCbWenJoIUryxT05XcBX2ZnJb" alt="Small hardware in tray" loading="lazy">
+        <figcaption><span class="e">Small hardware · tray counts verified</span><span class="c">小件 · 托盘计数核对</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="about">
   <div class="wrap">
     <div class="abrow">
       <div>
-        <div class="tag"><span class="e">07 / About Us</span><span class="c">07 / 关于我们</span></div>
-        <h2 class="big" style="margin-bottom:14px"><span class="e">About KAIWOZE</span><span class="c">关于凯沃泽</span></h2>
-        <p><span class="e">We focus on electronic component distribution, shortage sourcing and BOM-based procurement support for customers worldwide. Between our own spot stock and a screened network of trading partners, we cover standard production parts as well as hard-to-find, allocated and end-of-life lines.</span><span class="c">我们专注于电子元器件分销、缺货寻源与 BOM 整单采购支持，客户遍布海外。自有现货加上筛选过的贸易商网络，常规量产料与难找、被分配、已停产的料都能覆盖。</span></p>
-        <p><span class="e">The work is deliberately narrow: read your list, tell you which lines we can actually deliver, at what price and when — and flag the ones we cannot, instead of quoting around them.</span><span class="c">这门生意我们做得比较窄：看你的清单，告诉你哪些行真的能交、什么价、什么时候交；交不了的就直说，而不是绕着它报价。</span></p>
-        <p><span class="e">Orders come back consolidated: several suppliers behind one BOM are pulled into a single packing list, a single invoice and a single ship date, so you chase one thread instead of five.</span><span class="c">订单合并回来：一张 BOM 背后的几家供应商，并成一份装箱单、一张发票、一个发货日，你只需跟一条线，而不是五条。</span></p>
+        <div class="tag"><span class="e">09 / About Us</span><span class="c">09 / 关于我们</span></div>
+        <h2 class="big" style="margin-bottom:10px"><span class="e">Your Trusted Partner in Electronic Components Sourcing &amp; Supply</span><span class="c">值得信赖的电子元器件采购与供应伙伴</span></h2>
+        <p class="abkicker"><span class="e">Shenzhen Kaiwoze Technology Co., Ltd. · Shenzhen, China</span><span class="c">深圳市凯沃泽科技有限公司 · 中国深圳</span></p>
+        <p><span class="e">KAIWOZE is an electronic components sourcing and supply chain service provider based in Shenzhen, China, connecting qualified global component resources with the procurement needs of electronics manufacturers, distributors and supply chain partners.</span><span class="c">凯沃泽是立足深圳的电子元器件采购与供应链服务商，把合格的全球元器件资源与电子制造企业、分销商及供应链伙伴的采购需求对接起来。</span></p>
+        <p><span class="e">Coverage spans semiconductors, memory, power, analog and passive components across 20 mainstream brand lines. Our business covers standard components, hard-to-find and obsolete parts, and multi-line BOM procurement requirements.</span><span class="c">覆盖半导体、存储、电源管理、模拟与被动元件，20 条主流品牌线。业务包含常规料、紧缺料、停产物料，以及整张 BOM 的多线采购需求。</span></p>
+        <p><span class="e">We simplify component procurement: identifying suitable supply options, comparing sourcing channels and price structures, coordinating delivery and export arrangements, and answering every line within one business day — one contact for the whole BOM.</span><span class="c">我们把采购流程变简单：筛出可用的供应方案、比较渠道与价格结构、协调交付与出口安排，一个工作日内逐行回复，一张 BOM 一个对接人。</span></p>
         <figure>
           <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VSsBbg8Rpo0BFnxGQpicbv7YnRg" alt="KAIWOZE office, Shenzhen">
           <figcaption><span class="e">Shenzhen · our office</span><span class="c">深圳 · 我们的办公室</span></figcaption>
@@ -541,6 +651,7 @@
         <div class="facts">
           <div><span><span class="e">BASE</span><span class="c">所在地</span></span><b><span class="e">Shenzhen, China</span><span class="c">中国深圳</span></b></div>
           <div><span><span class="e">PHONES</span><span class="c">电话</span></span><b>+86 136 7040 1958<br>+86 158 1510 0606</b></div>
+          <div><span><span class="e">BRANDS</span><span class="c">品牌线</span></span><b><span class="e">20 mainstream lines</span><span class="c">20 条主流品牌线</span></b></div>
           <div><span><span class="e">RESPONSE</span><span class="c">响应</span></span><b><span class="e">≤ 1 business day</span><span class="c">一个工作日内</span></b></div>
           <div><span><span class="e">LANGUAGES</span><span class="c">语言</span></span><b><span class="e">English / 中文</span><span class="c">中文 / English</span></b></div>
           <div><span><span class="e">TERMS</span><span class="c">付款</span></span><b><span class="e">TT · NDA on request</span><span class="c">TT · 可签 NDA</span></b></div>
@@ -548,9 +659,9 @@
           <div><span><span class="e">HOURS</span><span class="c">工作时间</span></span><b><span class="e">Mon–Fri 09:30–18:30</span><span class="c">周一至周五 09:30–18:30</span></b></div>
         </div>
         <div class="talk" style="text-align:left;align-items:flex-start">
-          <h3><span class="e">One email, one reply</span><span class="c">一封邮件，一次回复</span></h3>
-          <p><span class="e">No chasing required. Send the list and we will come back line by line.</span><span class="c">不用你追。清单发来，我们逐行回你。</span></p>
-          <a class="btn btn-brand sm" href="mailto:sherry029570@gmail.com?subject=RFQ%20%2F%20BOM%20for%20quotation"><span class="e">Email your BOM</span><span class="c">邮件发 BOM</span></a>
+          <h3><span class="e">Send a requirement</span><span class="c">发送采购需求</span></h3>
+          <p><span class="e">Part number, BOM or project requirement — answered line by line within one business day.</span><span class="c">型号、BOM 或项目需求，一个工作日内逐行回复。</span></p>
+          <a class="btn btn-brand sm" href="mailto:sherry029570@gmail.com?subject=RFQ%20%2F%20BOM%20for%20quotation"><span class="e">Email a BOM</span><span class="c">邮件发 BOM</span></a>
         </div>
       </div>
     </div>
@@ -560,14 +671,14 @@
 <section class="rfq" id="rfq">
   <div class="wrap grid">
     <div>
-      <div class="tag"><span class="e">08 / Contact Us</span><span class="c">08 / 联系我们</span></div>
-      <h2><span class="e">Send the list.<br>We answer every line.</span><span class="c">清单发过来。<br>每一行都回你。</span></h2>
-      <p class="lead"><span class="e">Paste the lines, attach an Excel or CSV, or just email the file. Nothing is stored on this page — the form opens your mail client with everything filled in.</span><span class="c">把行贴进来、附上 Excel 或 CSV，或者直接邮件发文件。这个页面不存东西——点提交会打开你的邮件客户端，内容都填好。</span></p>
+      <div class="tag"><span class="e">10 / Contact Us</span><span class="c">10 / 联系我们</span></div>
+      <h2><span class="e">Submit a sourcing<br>requirement.</span><span class="c">提交采购<br>需求。</span></h2>
+      <p class="lead"><span class="e">Paste the lines, attach an Excel or CSV, or email the file directly. No data is stored on this page — the form opens your mail client with the details pre-filled.</span><span class="c">可粘贴明细、附加 Excel 或 CSV，或直接邮件发送文件。本页面不存储任何数据——提交流程会打开邮件客户端并预填内容。</span></p>
       <ul class="clist">
-        <li><span class="e">Any format: Excel, CSV, PDF or a photo of the list</span><span class="c">格式随意：Excel、CSV、PDF，清单拍张照也行</span></li>
-        <li><span class="e">Shortage, allocated and long-lead lines flagged before you ask</span><span class="c">缺货、被分配、长交期，我们在你问之前就标出来</span></li>
-        <li><span class="e">Alternatives offered only where they genuinely help</span><span class="c">只在真有用的时候才提替代型号</span></li>
-        <li><span class="e">NDA available on request</span><span class="c">需要 NDA 随时可以签</span></li>
+        <li><span class="e">Any format: Excel, CSV, PDF or a photo of the list</span><span class="c">格式不限：Excel、CSV、PDF 或清单照片</span></li>
+        <li><span class="e">Allocation, extended lead time and end-of-life lines reviewed individually</span><span class="c">配额、长交期与停产物料逐行评估</span></li>
+        <li><span class="e">Cross-reference options provided for customer engineering review</span><span class="c">可提供交叉型号信息供客户工程评估</span></li>
+        <li><span class="e">NDA available on request</span><span class="c">可按需签署 NDA</span></li>
       </ul>
       <div class="cmeta">
         <div>EMAIL · <a href="mailto:sherry029570@gmail.com">sherry029570@gmail.com</a></div>
@@ -621,6 +732,8 @@
         <a href="#brands"><span class="e">Brands</span><span class="c">优势品牌</span></a>
         <a href="#services"><span class="e">Services</span><span class="c">服务</span></a>
         <a href="#quality"><span class="e">Quality</span><span class="c">品质</span></a>
+        <a href="#operations"><span class="e">Operations</span><span class="c">作业现场</span></a>
+        <a href="#stock"><span class="e">Stock</span><span class="c">现货实拍</span></a>
         <a href="#industries"><span class="e">Industries</span><span class="c">行业</span></a>
         <a href="#rfq"><span class="e">Contact Us</span><span class="c">联系我们</span></a>
       </nav>
@@ -708,12 +821,12 @@ try{ saved = localStorage.getItem("kwz-lang") || "en"; }catch(e){}
 
 /* hero slides */
 const SLIDES = [
-  {h:'<span class="e">Send one BOM.<br>Get every line answered.</span><span class="c">一张 BOM 发过来。<br>每一行都给你回话。</span>',
-   p:'<span class="e">Shortage, allocated and end-of-life lines are what we quote every day — plus the standard parts around them. Stock status, price and a ship date come back per line, inside one business day.</span><span class="c">缺货、被分配、停产这几类料是我们每天在报的，连同它们周边的常规料一起。每行都给货况、价格和发货日，一个工作日内回你。</span>'},
-  {h:'<span class="e">Shortage and EOL lines.<br>Quoted, not shrugged at.</span><span class="c">缺货与停产料。<br>能报价，不敷衍。</span>',
-   p:'<span class="e">Allocated, obsolete and long-lead parts are the everyday case here. We quote what we can verify, and tell you which line is still being checked instead of leaving it blank.</span><span class="c">被分配、已停产、长交期的料在这里是日常。能核实的才报；还在核的行，我们告诉你核到哪一步，不会留空。</span>'},
-  {h:'<span class="e">One order, not five.<br>One packing list, one ship date.</span><span class="c">一张订单，不是五张。<br>一份装箱单，一个发货日。</span>',
-   p:'<span class="e">Several suppliers sit behind a BOM. We pull them into a single order, a single invoice and a single ship date, so you track one thread instead of five.</span><span class="c">一张 BOM 背后通常站着好几家供应商。我们把它们并成一张订单、一张发票、一个发货日——你只需要跟一条线。</span>'}
+  {h:'<span class="e">Electronic components.<br>Sourced with traceability.</span><span class="c">电子元器件。<br>可追溯的采购来源。</span>',
+   p:'<span class="e">KAIWOZE supplies OEM, EMS and manufacturing customers from Shenzhen: multi-channel sourcing for production demand, shortage and end-of-life requirements, and BOM procurement coordination. Availability, lot documentation and commercial terms are confirmed per inquiry.</span><span class="c">凯沃泽立足深圳，为 OEM、EMS 及制造企业提供多渠道元器件供应：覆盖量产需求、紧缺与停产物料，以及 BOM 配套采购协调。库存、批次资料与商务条件按每次询价确认。</span>'},
+  {h:'<span class="e">Shortage and end-of-life.<br>Verified before quoted.</span><span class="c">紧缺与停产物料。<br>先核实，再报价。</span>',
+   p:'<span class="e">Allocation, extended lead time and obsolete parts are reviewed line by line; source, lot and available documentation are confirmed before a price is issued.</span><span class="c">配额、交期延长与停产物料逐行评估；报价前先确认货源、批次与可提供的资料。</span>'},
+  {h:'<span class="e">20 mainstream brands.<br>One coordinated BOM.</span><span class="c">20 条主流品牌线。<br>一张 BOM 统一协调。</span>',
+   p:'<span class="e">Multi-brand coverage across semiconductors, memory, power, analog and passive components, with cross-reference options for engineering review where technically suitable.</span><span class="c">覆盖半导体、存储、电源管理、模拟与被动元件；在技术适配的前提下，可提供交叉型号信息供工程评估。</span>'}
 ];
 const hS = $("#hSlide"), pS = $("#pSlide"), bgs = document.querySelectorAll(".bgs .bg"), dots = document.querySelectorAll(".dots i");
 let cur = 0, timer = null;
