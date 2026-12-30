@@ -661,7 +661,7 @@
     <div>
       <div class="tag"><span class="e">09 / Contact Us</span><span class="c">09 / 联系我们</span></div>
       <h2><span class="e">Submit a sourcing<br>requirement.</span><span class="c">提交采购<br>需求。</span></h2>
-      <p class="lead"><span class="e">Paste the lines or attach an Excel/CSV file. The RFQ will be submitted directly to our sales inbox.</span><span class="c">可粘贴明细或附加 Excel/CSV 文件，询价将直接提交到销售邮箱。</span></p>
+      <p class="lead"><span class="e">Enter your RFQ details and optionally upload the BOM list. The form will be submitted directly to our sales inbox.</span><span class="c">请填写 RFQ 内容，可选择上传 BOM list；提交后将直接发送到销售邮箱。</span></p>
       <ul class="clist">
         <li><span class="e">Any format: Excel, CSV, PDF or a photo of the list</span><span class="c">格式不限：Excel、CSV、PDF 或清单照片</span></li>
         <li><span class="e">Allocation, extended lead time and end-of-life lines reviewed individually</span><span class="c">配额、长交期与停产物料逐行评估</span></li>
@@ -676,23 +676,23 @@
     </div>
     <div class="formcard">
       <div class="frow2">
-        <div class="field"><label><span class="e">Company</span><span class="c">公司</span></label><input id="fCompany" placeholder="ABC Electronics Ltd."></div>
-        <div class="field"><label><span class="e">Your name</span><span class="c">联系人</span></label><input id="fName" placeholder="John / 张工"></div>
+        <div class="field"><label><span class="e">Company *</span><span class="c">公司 *</span></label><input id="fCompany" placeholder="ABC Electronics Ltd." required></div>
+        <div class="field"><label><span class="e">Name *</span><span class="c">姓名 *</span></label><input id="fName" placeholder="John / 张工" required></div>
       </div>
       <div class="frow2">
-        <div class="field"><label><span class="e">Email</span><span class="c">邮箱</span></label><input id="fEmail" placeholder="you@company.com"></div>
+        <div class="field"><label><span class="e">Email *</span><span class="c">邮箱 *</span></label><input id="fEmail" type="email" placeholder="you@company.com" required></div>
         <div class="field"><label><span class="e">Required date</span><span class="c">需求交期</span></label><input id="fDate" type="date"></div>
       </div>
       <div class="field">
-        <label><span class="e">BOM lines</span><span class="c">BOM 明细</span></label>
-        <textarea id="fBom" spellcheck="false" placeholder="MPN | Brand | Qty | Target price&#10;STM32F103C8T6 | ST | 5000 | 1.85&#10;GRM188R71C104KA01D | Murata | 20000 |"></textarea>
-        <div class="tip"><span class="e">one part per line · brand / qty / target price optional</span><span class="c">一行一个型号 · 品牌/数量/目标价可留空</span></div>
+        <label><span class="e">RFQ *</span><span class="c">RFQ *</span></label>
+        <textarea id="fBom" required spellcheck="false" placeholder="Please enter your RFQ details here&#10;MPN | Brand | Qty | Target price&#10;STM32F103C8T6 | ST | 5000 | 1.85&#10;GRM188R71C104KA01D | Murata | 20000 |"></textarea>
+        <div class="tip"><span class="e">Enter your RFQ details, one part per line if applicable</span><span class="c">填写 RFQ 内容；如为物料清单，可一行一个型号</span></div>
       </div>
       <div class="field">
-        <label><span class="e">Attach list (optional)</span><span class="c">附上清单（可选）</span></label>
-        <label class="btn btn-line sm" for="fFile" id="dropBox" style="display:flex;justify-content:center;width:100%;cursor:pointer"><span class="e">Choose Excel / CSV</span><span class="c">选择 Excel / CSV</span></label>
+        <label><span class="e">BOM list (optional)</span><span class="c">BOM list 附件（可选）</span></label>
+        <label class="btn btn-line sm" for="fFile" id="dropBox" style="display:flex;justify-content:center;width:100%;cursor:pointer"><span class="e">Upload BOM list</span><span class="c">上传 BOM list</span></label>
         <input id="fFile" type="file" accept=".csv,.txt,.xlsx,.xls" style="display:none">
-        <div class="tip" id="dropTip"><span class="e">CSV lines are read into the box above; Excel is attached in your email.</span><span class="c">CSV 的行会读进上面的框；Excel 作为附件随邮件发出。</span></div>
+        <div class="tip" id="dropTip"><span class="e">CSV lines are read into the RFQ box; Excel/PDF can be attached.</span><span class="c">CSV 内容会读入 RFQ 框；Excel/PDF 可作为附件上传。</span></div>
       </div>
       <div class="field"><label><span class="e">Remarks</span><span class="c">备注</span></label><input id="fNote" placeholder="e.g. annual buy, need original, accept alternative"></div>
       <div class="facts2">
@@ -771,19 +771,19 @@ $("#searchJump").addEventListener("click", () => $("#rfq").scrollIntoView({behav
 
 /* ---- language ---- */
 const T = {
-  en:{ noLine:"Add at least one part line, or attach a CSV.",
+  en:{ noLine:"Please enter your RFQ details.",
        sent:n => "Your mail client should open with " + n + " line(s).",
        remember:name => " Remember to attach " + name + ".",
        ifNothing:' If nothing happens, email <a href="mailto:Ruya@kaiwoze.com">Ruya@kaiwoze.com</a>.',
-       copied:"Copied", csv:n => "Loaded " + n + " lines from CSV.",
-       xls:"Excel selected — attach it to the email when it opens.",
+       copied:"Copied", csv:n => "Loaded " + n + " lines into RFQ.",
+       xls:"BOM list selected — it will be attached to the RFQ.",
        pick:"Choose Excel / CSV" },
-  zh:{ noLine:"至少填一行料号，或附一个 CSV。",
+  zh:{ noLine:"请填写 RFQ 内容。",
        sent:n => "邮件客户端应已打开，带 " + n + " 行。",
        remember:name => " 记得把 " + name + " 作为附件加上。",
        ifNothing:' 如果没有反应，直接发到 <a href="mailto:Ruya@kaiwoze.com">Ruya@kaiwoze.com</a>。',
-       copied:"已复制", csv:n => "已从 CSV 读入 " + n + " 行。",
-       xls:"已选 Excel — 邮件打开后请把它作为附件加上。",
+       copied:"已复制", csv:n => "已将 " + n + " 行内容读入 RFQ。",
+       xls:"已选择 BOM list，提交时将作为附件上传。",
        pick:"选择 Excel / CSV" }
 };
 let LANG = "en";
@@ -839,16 +839,30 @@ function buildRfq(){
   const date = $("#fDate").value || "-";
   const note = $("#fNote").value.trim() || "-";
   const lines = bomLines();
-  const body = "BOM / RFQ request\n\n"
+  const body = "RFQ Request\n\n"
     + "Company: " + co + "\nContact: " + name + "\nEmail: " + mail + "\n"
     + "Required date: " + date + "\nRemarks: " + note + "\n\n"
-    + "Lines (MPN | Brand | Qty | Target price):\n" + lines.join("\n") + "\n";
+    + "RFQ:\n" + lines.join("\n") + "\n";
   return {subject:"BOM / RFQ - " + co, body, lines};
 }
 $("#sendRfq").addEventListener("click", async () => {
   const {subject, body, lines} = buildRfq();
   const ok = $("#okBox"), t = T[LANG];
-  if (!lines.length){ ok.classList.add("on"); ok.textContent = t.noLine; return; }
+  const company = $("#fCompany").value.trim();
+  const name = $("#fName").value.trim();
+  const email = $("#fEmail").value.trim();
+  if (!company || !name || !email || !lines.length){
+    ok.classList.add("on");
+    ok.textContent = LANG === "zh"
+      ? "请填写 Company、Name、Email 和 RFQ。"
+      : "Please complete Company, Name, Email and RFQ.";
+    return;
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+    ok.classList.add("on");
+    ok.textContent = LANG === "zh" ? "请输入有效的邮箱地址。" : "Please enter a valid email address.";
+    return;
+  }
   const file = $("#fFile").files[0];
   const btn = $("#sendRfq");
   btn.disabled = true;
@@ -880,7 +894,7 @@ $("#sendRfq").addEventListener("click", async () => {
       $("#fBom").value = "";
       $("#fNote").value = "";
       $("#fFile").value = "";
-      $("#dropBox").textContent = LANG === "zh" ? "选择 Excel / CSV" : "Choose Excel / CSV";
+      $("#dropBox").textContent = LANG === "zh" ? "上传 BOM list" : "Upload BOM list";
       $("#dropTip").textContent = LANG === "zh"
         ? "CSV 的行会读进上面的框；Excel 可作为附件提交。"
         : "CSV lines are read into the box above. Excel can be attached.";
