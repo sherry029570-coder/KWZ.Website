@@ -661,7 +661,7 @@
     <div>
       <div class="tag"><span class="e">09 / Contact Us</span><span class="c">09 / 联系我们</span></div>
       <h2><span class="e">Submit a sourcing<br>requirement.</span><span class="c">提交采购<br>需求。</span></h2>
-      <p class="lead"><span class="e">Paste the lines or attach a CSV. Submit the form directly, and the RFQ will be sent to our team. For Excel or PDF attachments, please send them separately by email.</span><span class="c">可粘贴明细或附加 CSV。提交后，RFQ 会直接发送给我们。Excel 或 PDF 附件请另行通过邮件发送。</span></p>
+      <p class="lead"><span class="e">Paste the lines or attach an Excel/CSV file. The RFQ will be submitted directly to our sales inbox.</span><span class="c">可粘贴明细或附加 Excel/CSV 文件，询价将直接提交到销售邮箱。</span></p>
       <ul class="clist">
         <li><span class="e">Any format: Excel, CSV, PDF or a photo of the list</span><span class="c">格式不限：Excel、CSV、PDF 或清单照片</span></li>
         <li><span class="e">Allocation, extended lead time and end-of-life lines reviewed individually</span><span class="c">配额、长交期与停产物料逐行评估</span></li>
@@ -696,11 +696,11 @@
       </div>
       <div class="field"><label><span class="e">Remarks</span><span class="c">备注</span></label><input id="fNote" placeholder="e.g. annual buy, need original, accept alternative"></div>
       <div class="facts2">
-        <button class="btn btn-brand" id="sendRfq"><span class="e">Submit RFQ</span><span class="c">提交询价</span></button>
+        <button class="btn btn-brand" id="sendRfq"><span class="e">Generate RFQ email</span><span class="c">生成询价邮件</span></button>
         <button class="btn btn-line" id="copyRfq"><span class="e">Copy list</span><span class="c">复制清单</span></button>
       </div>
       <div class="okbox" id="okBox"></div>
-      <div class="fnote"><span class="e">Your RFQ will be sent directly to Ruya@kaiwoze.com. For Excel or PDF attachments, please email them to <a href="mailto:Ruya@kaiwoze.com" style="color:var(--brand)">Ruya@kaiwoze.com</a>.</span><span class="c">你的询价将直接发送至 Ruya@kaiwoze.com。Excel 或 PDF 附件请发送至 <a href="mailto:Ruya@kaiwoze.com" style="color:var(--brand)">Ruya@kaiwoze.com</a>。</span></div>
+      <div class="fnote"><span class="e">Your RFQ will be submitted securely through Web3Forms. If submission fails, email <a href="mailto:Ruya@kaiwoze.com" style="color:var(--brand)">Ruya@kaiwoze.com</a> directly.</span><span class="c">提交会打开你的邮件客户端并预填内容。如果没反应，直接发到 <a href="mailto:Ruya@kaiwoze.com" style="color:var(--brand)">Ruya@kaiwoze.com</a>。</span></div>
     </div>
   </div>
 </section>
@@ -772,16 +772,16 @@ $("#searchJump").addEventListener("click", () => $("#rfq").scrollIntoView({behav
 /* ---- language ---- */
 const T = {
   en:{ noLine:"Add at least one part line, or attach a CSV.",
-       sent:n => "Your RFQ has been prepared with " + n + " line(s).",
+       sent:n => "Your mail client should open with " + n + " line(s).",
        remember:name => " Remember to attach " + name + ".",
-       ifNothing:' If submission fails, email <a href="mailto:Ruya@kaiwoze.com">Ruya@kaiwoze.com</a>.',
+       ifNothing:' If nothing happens, email <a href="mailto:Ruya@kaiwoze.com">Ruya@kaiwoze.com</a>.',
        copied:"Copied", csv:n => "Loaded " + n + " lines from CSV.",
        xls:"Excel selected — attach it to the email when it opens.",
        pick:"Choose Excel / CSV" },
   zh:{ noLine:"至少填一行料号，或附一个 CSV。",
-       sent:n => "已准备好 " + n + " 行询价内容。",
+       sent:n => "邮件客户端应已打开，带 " + n + " 行。",
        remember:name => " 记得把 " + name + " 作为附件加上。",
-       ifNothing:' 如果提交失败，请直接发到 <a href="mailto:Ruya@kaiwoze.com">Ruya@kaiwoze.com</a>。',
+       ifNothing:' 如果没有反应，直接发到 <a href="mailto:Ruya@kaiwoze.com">Ruya@kaiwoze.com</a>。',
        copied:"已复制", csv:n => "已从 CSV 读入 " + n + " 行。",
        xls:"已选 Excel — 邮件打开后请把它作为附件加上。",
        pick:"选择 Excel / CSV" }
@@ -847,61 +847,57 @@ function buildRfq(){
 }
 $("#sendRfq").addEventListener("click", async () => {
   const {subject, body, lines} = buildRfq();
-  const ok = $("#okBox");
-  const btn = $("#sendRfq");
-  if (!lines.length) {
-    ok.classList.add("on");
-    ok.textContent = T[LANG].noLine;
-    return;
-  }
+  const ok = $("#okBox"), t = T[LANG];
+  if (!lines.length){ ok.classList.add("on"); ok.textContent = t.noLine; return; }
   const file = $("#fFile").files[0];
-  const formData = new FormData();
-  formData.append("access_key", "ff630e4c-20f8-4dd0-b31a-76ac780d3a74");
-  formData.append("subject", subject);
-  formData.append("from_name", $("#fName").value.trim() || "Website RFQ");
-  formData.append("email", $("#fEmail").value.trim());
-  formData.append("company", $("#fCompany").value.trim());
-  formData.append("required_date", $("#fDate").value || "");
-  formData.append("remarks", $("#fNote").value.trim());
-  formData.append("bom_lines", body);
-  formData.append("attachment_name", file ? file.name : "");
-  formData.append("replyto", $("#fEmail").value.trim());
+  const btn = $("#sendRfq");
   btn.disabled = true;
-  btn.textContent = LANG === "zh" ? "提交中..." : "Sending...";
+  const oldText = btn.innerHTML;
+  btn.textContent = LANG === "zh" ? "提交中..." : "Submitting...";
   ok.classList.add("on");
-  ok.textContent = LANG === "zh" ? "正在提交，请稍候..." : "Submitting, please wait...";
+  ok.textContent = LANG === "zh" ? "正在提交询价，请稍候..." : "Submitting your RFQ, please wait...";
   try {
+    const formData = new FormData();
+    formData.append("access_key", "ff630e4c-20f8-4dd0-b31a-76ac780d3a74");
+    formData.append("subject", subject);
+    formData.append("from_name", $("#fName").value.trim() || "KAIWOZE Website RFQ");
+    formData.append("email", $("#fEmail").value.trim());
+    formData.append("company", $("#fCompany").value.trim());
+    formData.append("required_date", $("#fDate").value || "");
+    formData.append("remarks", $("#fNote").value.trim());
+    formData.append("bom_lines", body);
+    formData.append("replyto", $("#fEmail").value.trim());
+    if (file) formData.append("attachment", file);
     const response = await fetch("https://api.web3forms.com/submit", {
       method: "POST",
       body: formData
     });
-    const result = await response.json();
-    if (result.success) {
+    const data = await response.json();
+    if (data.success) {
       ok.innerHTML = LANG === "zh"
-        ? "提交成功，我们会尽快回复。"
-        : "Thank you. Your RFQ has been submitted successfully.";
-      $("#fCompany").value = "";
-      $("#fName").value = "";
-      $("#fEmail").value = "";
-      $("#fDate").value = "";
+        ? "提交成功！我们已收到您的 RFQ，将尽快回复。"
+        : "Your RFQ has been submitted successfully. We will reply soon.";
       $("#fBom").value = "";
       $("#fNote").value = "";
       $("#fFile").value = "";
-      $("#dropBox").textContent = T[LANG].pick;
+      $("#dropBox").textContent = LANG === "zh" ? "选择 Excel / CSV" : "Choose Excel / CSV";
       $("#dropTip").textContent = LANG === "zh"
-        ? "CSV 的行会读进上面的框；Excel 请通过邮件发送。"
-        : "CSV lines are loaded into the box above. Please email Excel files separately.";
+        ? "CSV 的行会读进上面的框；Excel 可作为附件提交。"
+        : "CSV lines are read into the box above. Excel can be attached.";
     } else {
-      ok.textContent = (result.message || "Submission failed.") +
-        (LANG === "zh" ? " 请稍后重试，或直接发送邮件至 Ruya@kaiwoze.com。" : " Please try again or email Ruya@kaiwoze.com directly.");
+      ok.innerHTML = (LANG === "zh"
+        ? "提交失败，请稍后重试，或直接发送邮件至 "
+        : "Submission failed. Please try again later or email ") +
+        '<a href="mailto:Ruya@kaiwoze.com">Ruya@kaiwoze.com</a>';
     }
-  } catch (error) {
-    ok.textContent = LANG === "zh"
-      ? "提交失败，请检查网络后重试，或直接发送邮件至 Ruya@kaiwoze.com。"
-      : "Submission failed. Please check your connection or email Ruya@kaiwoze.com directly.";
+  } catch (err) {
+    ok.innerHTML = (LANG === "zh"
+      ? "网络提交失败，请稍后重试，或直接发送邮件至 "
+      : "Network error. Please try again later or email ") +
+      '<a href="mailto:Ruya@kaiwoze.com">Ruya@kaiwoze.com</a>';
   } finally {
     btn.disabled = false;
-    btn.innerHTML = '<span class="e">Submit RFQ</span><span class="c">提交询价</span>';
+    btn.innerHTML = oldText;
   }
 });
 $("#copyRfq").addEventListener("click", () => {
